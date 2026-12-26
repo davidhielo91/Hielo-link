@@ -1,4 +1,6 @@
+import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
+import { getSiteUrl } from "@/lib/site"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -11,6 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
+export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -21,9 +27,6 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <head>
-        <link rel="canonical" href="https://hielo.link" />
-      </head>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   )

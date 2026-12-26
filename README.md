@@ -29,7 +29,10 @@ ADMIN_PASSWORD=tu-contraseña
 JWT_SECRET=tu-secreto-jwt
 REDIS_URL=redis://default:password@host:port
 TRUST_X_FORWARDED_FOR_FOR_RATE_LIMITING=false
+NEXT_PUBLIC_SITE_URL=https://link.hieloco.de
 ```
+
+`NEXT_PUBLIC_SITE_URL` define el dominio público para canonical, Open Graph, sitemap y robots (por defecto `https://link.hieloco.de`).
 
 Ver `.env.example`.
 

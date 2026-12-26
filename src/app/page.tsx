@@ -7,6 +7,7 @@ import SocialIcons from "@/components/SocialIcons"
 import CopyrightYear from "@/components/CopyrightYear"
 import { readData } from "@/lib/storage"
 import { getFontInfo } from "@/lib/fonts"
+import { getSiteUrl } from "@/lib/site"
 import { cacheLife, cacheTag } from "next/cache"
 
 async function getProfile() {
@@ -19,38 +20,33 @@ async function getProfile() {
 export async function generateMetadata(): Promise<Metadata> {
   let name: string | null = null
   let bio: string | null = null
-  let avatar: string | null = null
-
   try {
     const data = await getProfile()
     name = data.name
     bio = data.bio
-    avatar = data.avatar
   } catch {
     // Redis unavailable — use fallback metadata
   }
 
   const title = name || "Hielo.link"
   const description = bio || "Link in Bio personalizable"
-  const image = avatar ?? undefined
+  const siteUrl = getSiteUrl()
 
   return {
-    metadataBase: new URL("https://hielo.link"),
     title,
     description,
     openGraph: {
       title,
       description,
-      url: "https://hielo.link",
+      url: siteUrl,
       siteName: "Hielo.link",
-      ...(image && { images: [{ url: image, width: 96, height: 96, alt: title }] }),
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
-      ...(image && { images: [image] }),
     },
+    alternates: { canonical: "/" },
     robots: {
       index: true,
       follow: true,
